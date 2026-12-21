@@ -1,7 +1,7 @@
 ﻿"use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-const items = [["/dashboard","Overview"],["/dashboard/accounts","Accounts"],["/dashboard/tasks","Tasks"],["/dashboard/billing","Billing"],["/dashboard/settings","Settings"]];
+const items = [["/dashboard","Overview"],["/dashboard/accounts","Accounts"],["/dashboard/tasks","Tasks"],["/dashboard/sage","Sage AI"],["/dashboard/billing","Billing"],["/dashboard/settings","Settings"]];
 export default function Sidebar({ email, plan, signOut }: { email: string; plan: string; signOut: () => Promise<void> }) {
   const path = usePathname();
   return (
@@ -21,3 +21,4 @@ export default function Sidebar({ email, plan, signOut }: { email: string; plan:
     </aside>
   );
 }
+

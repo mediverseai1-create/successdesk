@@ -61,3 +61,15 @@ create table if not exists public.tasks (
 create index if not exists tasks_user_idx on public.tasks (user_id, done, due_date);
 alter table public.tasks enable row level security;
 create policy "own tasks" on public.tasks for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create table if not exists public.sage_messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade default auth.uid(),
+  question text not null check (char_length(question) <= 1000),
+  answer text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists sage_messages_user_idx on public.sage_messages (user_id, created_at desc);
+alter table public.sage_messages enable row level security;
+create policy "own sage read" on public.sage_messages for select using (auth.uid() = user_id);
+create policy "own sage insert" on public.sage_messages for insert with check (auth.uid() = user_id);

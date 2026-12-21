@@ -2,9 +2,9 @@
 import Shell from "@/components/Shell";
 export const metadata = { title: "SuccessDesk — Pricing" };
 const plans = [
-  { name: "Starter", price: "Free", blurb: "For individuals and small teams getting organised.", href: "/signup", cta: "Sign up", feats: ["Up to 25 accounts","Shared workspaces","Basic health score","10 Sage questions / month"] },
-  { name: "Growth", price: "$47", blurb: "For teams running one-to-many programs.", href: process.env.NEXT_PUBLIC_STRIPE_LINK_47, cta: "Upgrade", feats: ["Up to 500 accounts","Playbooks","Segments & alerts","200 Sage questions / month"] },
-  { name: "Scale", price: "$57", blurb: "For hybrid teams with mixed coverage models.", href: process.env.NEXT_PUBLIC_STRIPE_LINK_57, cta: "Upgrade", feats: ["Up to 5,000 accounts","Custom dashboards","Scheduled reports","1,000 Sage questions / month"] },
+  { name: "Starter", price: "Free", blurb: "For individuals and small teams getting organised.", href: "/signup", cta: "Sign up", feats: ["Up to 25 accounts","Shared workspaces","Basic health score","10 Sage questions included"] },
+  { name: "Growth", price: "$47", blurb: "For teams running one-to-many programs.", href: process.env.NEXT_PUBLIC_STRIPE_LINK_47, cta: "Upgrade", feats: ["Up to 500 accounts","Playbooks","Segments & alerts","200 Sage questions included"] },
+  { name: "Scale", price: "$57", blurb: "For hybrid teams with mixed coverage models.", href: process.env.NEXT_PUBLIC_STRIPE_LINK_57, cta: "Upgrade", feats: ["Up to 5,000 accounts","Custom dashboards","Scheduled reports","1,000 Sage questions included"] },
   { name: "Enterprise", price: "$97", blurb: "For high-touch teams that need every seat.", href: process.env.NEXT_PUBLIC_STRIPE_LINK_97, cta: "Upgrade", feats: ["Unlimited accounts","Unlimited full seats","Approvals & audit trail","Priority support"], tag: "Unlimited full seats" },
 ];
 const faqs = [["Can I switch plans?","Yes, upgrade whenever you need more room."],["Is there a free trial?","The Starter plan is free with no card required."],["How do I pay?","Upgrades use a secure Stripe checkout link."]];
