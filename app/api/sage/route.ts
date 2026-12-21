@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/supabase/config";
 import { planOf, statusOf } from "@/lib/plans";
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3-flash-preview";
 const SYSTEM = `You are Sage, the assistant inside SuccessDesk, a customer-success tool.
 Answer ONLY from the JSON workspace data provided. If the data cannot answer the question, say so plainly.
 Never invent accounts, dates or figures. Figures in "facts" were calculated by the application; quote them exactly and do not recompute totals yourself.
@@ -52,16 +52,16 @@ export async function POST(req: Request) {
 
   let answer = "";
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      signal: AbortSignal.timeout(30000),
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: "user", parts: [{ text: `Workspace data:\n${JSON.stringify(data)}\n\nQuestion: ${question}` }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 900 },
-      }),
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [{ role: "user", parts: [{ text: `Workspace data:\n${JSON.stringify(data)}\n\nQuestion: ${question}` }] }],
+      generationConfig: { temperature: 0.2, maxOutputTokens: 2000 },
     });
+    const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey }, signal: AbortSignal.timeout(30000), body: payload,
+    });
+    let res = await call();
+    if (res.status === 503 || res.status === 429) { await new Promise((r) => setTimeout(r, 1500)); res = await call(); }
     if (!res.ok) throw new Error(`Gemini ${res.status}`);
     const json = await res.json();
     answer = (json?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();

@@ -18,7 +18,9 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 alter table public.profiles enable row level security;
+drop policy if exists "own profile read" on public.profiles;
 create policy "own profile read" on public.profiles for select using (auth.uid() = id);
+drop policy if exists "own profile update" on public.profiles;
 create policy "own profile update" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 -- Users may edit only name/company. Plan and usage change only via the service role.
 revoke update on public.profiles from authenticated, anon;
@@ -47,6 +49,7 @@ create table if not exists public.accounts (
 );
 create index if not exists accounts_user_idx on public.accounts (user_id, created_at desc);
 alter table public.accounts enable row level security;
+drop policy if exists "own accounts" on public.accounts;
 create policy "own accounts" on public.accounts for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 create table if not exists public.tasks (
@@ -60,6 +63,7 @@ create table if not exists public.tasks (
 );
 create index if not exists tasks_user_idx on public.tasks (user_id, done, due_date);
 alter table public.tasks enable row level security;
+drop policy if exists "own tasks" on public.tasks;
 create policy "own tasks" on public.tasks for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 create table if not exists public.sage_messages (
@@ -71,5 +75,15 @@ create table if not exists public.sage_messages (
 );
 create index if not exists sage_messages_user_idx on public.sage_messages (user_id, created_at desc);
 alter table public.sage_messages enable row level security;
+drop policy if exists "own sage read" on public.sage_messages;
 create policy "own sage read" on public.sage_messages for select using (auth.uid() = user_id);
+drop policy if exists "own sage insert" on public.sage_messages;
 create policy "own sage insert" on public.sage_messages for insert with check (auth.uid() = user_id);
+
+-- Table privileges (newer Supabase projects do not grant these by default). RLS still applies.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.profiles, public.accounts, public.tasks, public.sage_messages to authenticated;
+grant all on public.profiles, public.accounts, public.tasks, public.sage_messages, public.contact_messages to service_role;
+-- Re-apply the profile column restriction after the broad grant above.
+revoke update on public.profiles from authenticated, anon;
+grant update (full_name, company) on public.profiles to authenticated;

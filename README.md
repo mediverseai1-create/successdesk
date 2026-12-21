@@ -27,7 +27,7 @@ Set these in `.env.local` locally and in the Hostinger dashboard in production. 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase anon key (safe in browser, protected by RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Server only. Contact form and plan activation |
 | `GEMINI_API_KEY` | **secret** | Server only. Powers Sage AI |
-| `GEMINI_MODEL` | server | Optional Gemini model id (default `gemini-2.5-flash`) |
+| `GEMINI_MODEL` | server | Optional Gemini model id (default `gemini-3-flash-preview`) |
 | `NEXT_PUBLIC_STRIPE_LINK_47` / `_57` / `_97` | public | Stripe payment links per plan |
 
 `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them.
