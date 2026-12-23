@@ -1,6 +1,7 @@
 ﻿import { createClient } from "@/lib/supabase/server";
 import { PLANS, planOf, type PlanId } from "@/lib/plans";
-export default async function Billing() {
+export default async function Billing({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
+  const { checkout } = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const [{ data: profile }, { count }] = await Promise.all([
@@ -13,6 +14,7 @@ export default async function Billing() {
   return (
     <div>
       <h1 style={{ fontSize: "1.9rem" }}>Billing</h1>
+      {checkout === "success" && <p className="mt-4 rounded-lg bg-emerald-400/10 p-3 text-sm text-emerald-300">Thanks for your payment. Your plan switches on as soon as Stripe confirms it, usually within a minute. Refresh this page if it still shows the old plan.</p>}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-[#1b3a40] bg-[#0a1f24] p-5"><p className="text-xs text-slate-400">Current plan</p><p className="mt-1 text-2xl">{plan.name}</p></div>
         <div className="rounded-xl border border-[#1b3a40] bg-[#0a1f24] p-5"><p className="text-xs text-slate-400">Accounts used</p><p className="mt-1 text-2xl">{count ?? 0} / {limit}</p></div>
@@ -31,3 +33,4 @@ export default async function Billing() {
     </div>
   );
 }
+

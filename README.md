@@ -27,6 +27,7 @@ Set these in `.env.local` locally and in the Hostinger dashboard in production. 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase anon key (safe in browser, protected by RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Server only. Contact form and plan activation |
 | `GEMINI_API_KEY` | **secret** | Server only. Powers Sage AI |
+| `STRIPE_WEBHOOK_SECRET` | **secret** | Server only. Verifies Stripe webhook signatures |
 | `GEMINI_MODEL` | server | Optional Gemini model id (default `gemini-3-flash-preview`) |
 | `NEXT_PUBLIC_STRIPE_LINK_47` / `_57` / `_97` | public | Stripe payment links per plan |
 
@@ -53,18 +54,24 @@ Steps:
 
 The Webpack flag avoids the Turbopack native-binding failure (`GLIBC_2.29 not found`) seen on some Hostinger Linux builds.
 
-## Paid plan activation
+## Paid plan activation (Stripe webhook)
 
-Stripe payment links open from the Billing page with the user's id as `client_reference_id`. Returning from checkout does **not** activate a plan. Until a verified Stripe webhook is added, activate paid access manually after confirming payment in Stripe:
+Stripe payment links open from the Billing page with the user's id as `client_reference_id`. Returning from checkout does **not** activate a plan; only a signed Stripe webhook does.
 
-```sql
-update public.profiles set plan = 'growth' where email = 'customer@example.com';
--- plans: free | growth | scale | enterprise
-```
+1. Run `supabase/schema.sql` again (it is idempotent). It adds `stripe_events` and the Stripe columns on `profiles`.
+2. Stripe Dashboard → Developers → Webhooks → Add endpoint: `https://YOUR-DOMAIN/api/stripe/webhook`.
+3. Select events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.deleted`.
+4. Copy the endpoint's signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET` in Hostinger and redeploy.
+5. On each payment link, set the after-payment redirect to `https://YOUR-DOMAIN/dashboard/billing?checkout=success`.
+
+How it works: the signature is verified (HMAC-SHA256, 5-minute tolerance), then the plan is chosen from the pre-discount amount in USD: `$47` Growth, `$57` Scale, `$97` Enterprise (`lib/stripe.ts`). If you change a price, update `PLAN_BY_AMOUNT`. Events are stored in `stripe_events`, so replays are ignored. When a subscription is cancelled the user returns to the free plan. Unrecognised amounts or unknown users are logged in `stripe_events.note` and nothing is changed.
+
+Limits: if a payment link is one-time rather than a subscription, the plan never expires on its own. A user who upgrades while an older subscription is still active should have the old subscription cancelled in Stripe.
 
 ## Status
 
 Built: marketing site (20+ pages), auth, dashboard, schema with RLS, contact API.
 Sage AI answers questions about a user's own accounts and tasks via Gemini, with per-plan question limits (lifetime counts, no monthly reset yet) tracked in `profiles.ai_used`.
-Not built yet: Stripe webhook, organizations/teams, real integrations.
+Stripe webhook activates and cancels plans after verified payment.
+Not built yet: organizations/teams, real integrations.
 

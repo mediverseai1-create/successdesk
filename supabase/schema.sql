@@ -87,3 +87,17 @@ grant all on public.profiles, public.accounts, public.tasks, public.sage_message
 -- Re-apply the profile column restriction after the broad grant above.
 revoke update on public.profiles from authenticated, anon;
 grant update (full_name, company) on public.profiles to authenticated;
+
+-- Stripe webhook support
+alter table public.profiles add column if not exists stripe_customer_id text;
+alter table public.profiles add column if not exists stripe_subscription_id text;
+create index if not exists profiles_stripe_sub_idx on public.profiles (stripe_subscription_id);
+
+create table if not exists public.stripe_events (
+  id text primary key,
+  type text not null,
+  note text,
+  created_at timestamptz not null default now()
+);
+alter table public.stripe_events enable row level security;
+grant all on public.stripe_events to service_role;
