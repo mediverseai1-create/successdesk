@@ -17,12 +17,12 @@ export default async function Overview() {
   const stat = "rounded-xl border border-[#1b3a40] bg-[#0a1f24] p-5";
   return (
     <div>
-      <h1 style={{ fontSize: "1.9rem" }}>Overview</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 style={{ fontSize: "1.9rem" }}>Overview</h1><Link href="/dashboard/sage" className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black">Analyze with Sage</Link></div>
       {list.length === 0 && <p className="mt-6 rounded-xl border border-dashed border-[#1b3a40] p-6 text-slate-300">No accounts yet. <Link className="underline" href="/dashboard/accounts">Add your first account</Link> to see health, revenue and renewals here.</p>}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className={stat}><p className="text-xs text-slate-400">Accounts</p><p className="mt-1 text-3xl">{list.length}</p></div>
         <div className={stat}><p className="text-xs text-slate-400">Annual recurring revenue</p><p className="mt-1 text-3xl">${arr.toLocaleString()}</p></div>
-        <div className={stat}><p className="text-xs text-slate-400">Average health</p><p className="mt-1 text-3xl">{list.length ? `${avg} / 100` : "—"}</p></div>
+        <div className={stat}><p className="text-xs text-slate-400">Average health</p><p className="mt-1 text-3xl">{list.length ? `${avg} / 100` : "N/A"}</p></div>
         <div className={stat}><p className="text-xs text-slate-400">Renewals in 60 days</p><p className="mt-1 text-3xl">{renewals.length}</p></div>
       </div>
       <div className="mt-6 grid gap-4 lg:grid-cols-2">

@@ -1,53 +1,45 @@
-﻿export type Feature = { title: string; body: string };
+export type Feature = { title: string; body: string };
 export type Page = { slug: string; name: string; eyebrow: string; headline: string; intro: string; grad: string; features: Feature[]; steps: string[]; faq: [string, string][] };
+const f = (list: [string, string][]): Feature[] => list.map(([title, body]) => ({ title, body }));
 
 export const productPages: Page[] = [
-  { slug: "collaboration", name: "Collaboration", eyebrow: "Product", headline: "Shared plans your customers actually open", intro: "Give every account a living workspace where your team and the customer agree on goals, owners and next steps.", grad: "from-sky-400 to-indigo-700",
-    features: [["Shared workspaces","Each customer gets a plan with tasks, files and notes both sides can edit."],["Templates","Start from onboarding, adoption or renewal templates and tailor them per account."],["Live feedback","Send short surveys from inside the workspace and route answers to the account owner."],["Meeting notes","Capture agendas, decisions and follow-ups next to the account history."],["Permissions","Choose what customers can see and change, field by field."],["Activity trail","See who did what and when, for every shared item."]].map(([title, body]) => ({ title, body })),
-    steps: ["Pick a template or start blank","Invite customer contacts","Track tasks to completion together"],
-    faq: [["Can customers edit workspaces?","Yes, within the permissions you set for each contact."],["Do customers need an account?","They can join with a secure invite link."]] },
-  { slug: "health-scores", name: "Health scores", eyebrow: "Product", headline: "See trouble before your customers say a word", intro: "Combine product usage, support activity and commercial data into a score you define and can explain.", grad: "from-emerald-400 to-teal-700",
-    features: [["Custom scoring","Choose the signals and weights that match how your customers succeed."],["Segments","Slice accounts by plan, region, owner, lifecycle stage or any custom trait."],["Trend lines","Watch score movement over weeks and months, not just a snapshot."],["Risk alerts","Notify owners when a key account drops below a threshold."],["Account timeline","One chronological view of every meaningful event."],["Bulk views","Work through lists of accounts with saved filters."]].map(([title, body]) => ({ title, body })),
-    steps: ["Connect your data sources","Define signals and weights","Act on accounts that need attention"],
-    faq: [["Can I have several scores?","Yes. Create separate scores per segment or product."],["Is the score explainable?","Every score shows the signals that moved it."]] },
-  { slug: "playbooks", name: "Playbooks", eyebrow: "Product", headline: "Turn repeat work into automatic routines", intro: "Build playbooks that create tasks, send nudges and update fields when accounts reach the moments that matter.", grad: "from-fuchsia-500 to-purple-800",
-    features: [["Triggers","Start a playbook from a score change, date, field update or milestone."],["Task sequences","Assign steps with due dates and owners automatically."],["Onboarding flows","Standardise kick-off, training and go-live."],["Renewal runs","Begin renewal prep on schedule, well before the date."],["Approvals","Add review steps for sensitive actions."],["Run history","Audit what ran, for which account, and the result."]].map(([title, body]) => ({ title, body })),
-    steps: ["Choose a trigger","Add steps and owners","Turn it on and monitor runs"],
-    faq: [["Can I test a playbook first?","Yes. Run it against a single account before enabling it broadly."],["Can playbooks message customers?","They can create tasks and drafts; sending stays under your control."]] },
-  { slug: "analytics", name: "Analytics", eyebrow: "Product", headline: "Dashboards built from the data your team already works in", intro: "Report on retention, expansion, workload and engagement without exporting a single spreadsheet.", grad: "from-orange-400 to-rose-700",
-    features: [["Retention & expansion","Follow net revenue movement by cohort, segment or owner."],["Workload","See account load per manager and spot gaps."],["Custom dashboards","Arrange charts and tables for each audience."],["Scheduled reports","Email a dashboard to leadership every Monday."],["Exports","Download any view as CSV."],["Shareable links","Share a read-only view with stakeholders."]].map(([title, body]) => ({ title, body })),
-    steps: ["Pick a metric","Slice by segment","Share or schedule"],
-    faq: [["Is the data live?","Dashboards read the same live records your team edits."],["Can I export?","Any table exports to CSV."]] },
-  { slug: "sage-ai", name: "Sage AI", eyebrow: "Product", headline: "Ask a question, get an answer grounded in your accounts", intro: "Sage reads the records your workspace already holds and helps you summarise, prioritise and prepare.", grad: "from-violet-500 to-cyan-600",
-    features: [["Account summaries","Get a plain-language briefing before any call."],["Portfolio questions","Ask which accounts renew soon with falling usage."],["Draft follow-ups","Generate a first draft from meeting notes for you to edit."],["Cited answers","Every answer points back to the records it used."],["Permission aware","Sage only sees what you can see."],["Usage limits","Track AI usage against your plan."]].map(([title, body]) => ({ title, body })),
-    steps: ["Ask in plain language","Review the cited answer","Act on it in one click"],
-    faq: [["Does Sage invent numbers?","Figures come from calculated records; Sage explains them rather than creating them."],["Is my data used for training?","No. Your workspace data stays yours."]] },
+  { slug: "risk-prediction", name: "Risk prediction", eyebrow: "Platform", headline: "Predict which revenue is at risk before it leaves", intro: "Sage analyzes health, renewal timing, contract value and account notes, then ranks the accounts most likely to churn and states why.", grad: "from-emerald-400 to-teal-700",
+    features: f([["Ranked churn risk","Every analysis returns your highest priority accounts, rated high, medium or low risk."],["Stated reasoning","Each rating names the signals behind it, so leaders can challenge and trust the call."],["Revenue context","Contract value and renewal date are weighed together, so attention follows the money."]]),
+    steps: ["Add your accounts with value, health and renewal date","Run a Sage portfolio analysis","Work the ranked list from the top"],
+    faq: [["How is risk assessed?","Sage is an AI model that reasons over the records in your workspace. Treat its ratings as expert assessments to review, not guarantees."],["Where does the data come from?","From the account records your team enters in SuccessDesk."]] },
+  { slug: "action-engine", name: "Action engine", eyebrow: "Platform", headline: "Turn every risk signal into an owned next action", intro: "Sage decides what should happen next on each priority account and creates the tasks, with due dates, the moment you approve them.", grad: "from-fuchsia-500 to-purple-800",
+    features: f([["Recommended actions","A specific next step for each priority account, grounded in its record."],["One-step task creation","Approve the plan and Sage writes the tasks and due dates."],["Execution tracking","Open and completed work stays linked to the account it protects."]]),
+    steps: ["Review the recommended actions","Approve them to create tasks","Close them out and run the next analysis"],
+    faq: [["Does Sage act without approval?","No. Sage proposes the plan and your team approves it before any task is created."],["Can tasks be edited?","You can complete or delete any task, and add your own."]] },
+  { slug: "ask-sage", name: "Ask Sage", eyebrow: "Platform", headline: "Get portfolio answers in seconds, not in spreadsheets", intro: "Ask a business question in plain language. Sage answers from your own accounts and open tasks, using totals the platform calculates.", grad: "from-violet-500 to-cyan-600",
+    features: f([["Grounded answers","Sage works only from your workspace records and says when they cannot answer."],["Calculated figures","Revenue, health and renewal totals are computed by the platform, not guessed by the model."],["Question history","Recent answers are saved for your next review."]]),
+    steps: ["Ask your question","Review the answer and the accounts it names","Move to action"],
+    faq: [["Can other companies see my data?","No. Every workspace is isolated at the database level."],["Are analyses limited?","Each plan includes a set number of Sage analyses."]] },
+  { slug: "revenue-dashboard", name: "Revenue dashboard", eyebrow: "Platform", headline: "See recurring revenue, health and renewals in one view", intro: "A live command view of your portfolio: total ARR, average health, upcoming renewals and the accounts that need intervention.", grad: "from-orange-400 to-rose-700",
+    features: f([["Portfolio metrics","Accounts, ARR, average health and renewals due in 60 days."],["Health distribution","See how much of the book is healthy, on watch or at risk."],["Search and export","Filter by name or status and export any view to CSV."]]),
+    steps: ["Add accounts","Monitor the overview","Export for your operating review"],
+    faq: [["Is the data live?","Yes. The dashboard reads the same records your team edits."]] },
 ];
 
 export const solutionPages: Page[] = [
-  { slug: "onboarding", name: "Onboarding", eyebrow: "Solutions", headline: "Get new customers live faster", intro: "Run consistent kick-offs, track every milestone and keep customers informed from signature to go-live.", grad: "from-sky-400 to-indigo-700",
-    features: [["Kick-off templates","Repeatable plans per segment."],["Milestone tracking","Know exactly where each customer stands."],["Shared checklists","Customers tick off their part."],["Time-to-value metrics","Measure days to first success."]].map(([title, body]) => ({ title, body })),
-    steps: ["Launch a plan on signature","Track milestones","Hand off to ongoing success"], faq: [["Can I have different plans per tier?","Yes, templates can vary by segment."]] },
-  { slug: "renewals", name: "Renewals", eyebrow: "Solutions", headline: "Make renewals a routine, not a scramble", intro: "Forecast upcoming renewals, prepare early and surface risk while there is still time to act.", grad: "from-emerald-400 to-teal-700",
-    features: [["Renewal calendar","Every upcoming date in one place."],["Forecasting","Roll up expected retention by owner."],["Early-warning alerts","Flag falling accounts ahead of time."],["Prep playbooks","Auto-create tasks 90, 60 and 30 days out."]].map(([title, body]) => ({ title, body })),
-    steps: ["Import renewal dates","Start prep automatically","Review risk weekly"], faq: [["Does it sync with my CRM?","CRM fields can be mapped into account records."]] },
-  { slug: "support-teams", name: "Support teams", eyebrow: "Solutions", headline: "Give support the full customer picture", intro: "Show ticket history, health and open tasks alongside each conversation so every reply is informed.", grad: "from-fuchsia-500 to-purple-800",
-    features: [["Ticket context","See recent tickets inside the account."],["Escalation paths","Route risky accounts to the owner."],["Satisfaction trends","Track sentiment over time."],["Shared notes","Keep support and success aligned."]].map(([title, body]) => ({ title, body })),
-    steps: ["Connect your helpdesk","Surface context on accounts","Escalate with one click"], faq: [["Which helpdesks work?","Zendesk and Intercom are supported through integrations."]] },
-  { slug: "account-management", name: "Account management", eyebrow: "Solutions", headline: "Grow the accounts you already have", intro: "Spot expansion signals, plan stakeholder coverage and keep a clear record of every relationship.", grad: "from-orange-400 to-rose-700",
-    features: [["Expansion signals","Highlight accounts nearing plan limits."],["Stakeholder maps","Know who you know at each customer."],["Opportunity tracking","Link tasks to revenue goals."],["Portfolio views","Compare accounts side by side."]].map(([title, body]) => ({ title, body })),
-    steps: ["Segment your book","Flag expansion signals","Plan outreach"], faq: [["Can I track expansion revenue?","Yes, through analytics dashboards."]] },
+  { slug: "churn-reduction", name: "Churn reduction", eyebrow: "Solutions", headline: "Protect recurring revenue with earlier intervention", intro: "Sage surfaces weakening accounts with the reason attached, so your team acts while the outcome can still change.", grad: "from-emerald-400 to-teal-700",
+    features: f([["Early warning","At-risk accounts are flagged on the overview."],["Prioritized effort","Teams spend time where contract value is most exposed."],["Clear next step","Every priority account leaves the analysis with an action."]]),
+    steps: ["Load your book of business","Run the analysis","Intervene on high risk first"], faq: [["Who is this for?","Customer success, account management and revenue leaders at B2B companies."]] },
+  { slug: "renewals", name: "Renewal execution", eyebrow: "Solutions", headline: "Walk into every renewal with a plan already running", intro: "Track renewal dates against health and value, and let Sage schedule the preparation work before the deadline arrives.", grad: "from-sky-400 to-indigo-700",
+    features: f([["Renewal visibility","Renewals due in the next 60 days sit on the overview."],["Exposure in dollars","Know how much ARR is up for renewal, not just how many logos."],["Scheduled preparation","Sage turns the plan into dated tasks."]]),
+    steps: ["Record renewal dates","Ask Sage what is exposed","Approve the preparation tasks"], faq: [["How far ahead can I see?","The overview highlights 60 days. Any date can be recorded and asked about."]] },
+  { slug: "account-teams", name: "Account teams", eyebrow: "Solutions", headline: "Raise the coverage of every account manager", intro: "Sage does the reading and triage, so managers spend their hours on decisions and customer conversations.", grad: "from-orange-400 to-rose-700",
+    features: f([["Faster preparation","Brief on any account with one question."],["Consistent triage","The same signals are weighed for every account."],["Visible follow-through","Actions are recorded against the account they serve."]]),
+    steps: ["Centralize account records","Triage with Sage","Execute from the task list"], faq: [["Does it replace account managers?","No. It removes analysis time and leaves judgment with your team."]] },
 ];
 
-export const resourceSections: Record<string, { name: string; intro: string; items: [string, string][] }> = {
-  blog: { name: "Blog", intro: "Ideas and lessons for customer teams.", items: [["Building a health score you can defend","Choose signals, set weights, and explain every change."],["A calmer way to run renewals","Start early, share context, avoid the last-minute rush."],["What to put in a shared success plan","Goals, owners and dates both sides agree on."]] },
-  guides: { name: "Guides", intro: "Step-by-step walkthroughs.", items: [["Set up your first workspace","Create an account, invite teammates, import customers."],["Write your first playbook","From trigger to task in ten minutes."],["Connect your CRM","Map fields and sync on a schedule."]] },
-  "help-centre": { name: "Help centre", intro: "Answers to common questions.", items: [["Managing your plan","Upgrade, downgrade and view billing."],["Roles and permissions","Control who sees and edits what."],["Troubleshooting imports","Fix common CSV and sync issues."]] },
-  changelog: { name: "Changelog", intro: "What's new in SuccessDesk.", items: [["Sage account briefings","Summaries before every call."],["Scheduled dashboard emails","Send reports on a cadence."],["Playbook approvals","Add review steps to sensitive automations."]] },
-};
+export const guides: { title: string; steps: string[] }[] = [
+  { title: "Set up your portfolio", steps: ["Create your account and confirm your email.","Open Accounts and add each customer with its annual recurring revenue, health score from 0 to 100 and renewal date.","Add context in the notes field: usage changes, sponsor changes and open issues. Sage reads these notes."] },
+  { title: "Run a Sage portfolio analysis", steps: ["Open Sage AI in your workspace and choose Analyze portfolio.","Review the ranked accounts, the risk rating and the reason for each.","Choose Create tasks to turn the recommended actions into dated work."] },
+  { title: "Manage your plan", steps: ["Open Billing to see your plan, account usage and Sage analyses used.","Choose a paid plan to continue to secure Stripe checkout.","Your plan activates once Stripe confirms the payment."] },
+];
 
-export const navMenus: Record<string, { label: string; href: string }[]> = {
-  Product: productPages.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
+export const navMenus: Record<"Platform" | "Solutions", { label: string; href: string }[]> = {
+  Platform: productPages.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
   Solutions: solutionPages.map((p) => ({ label: p.name, href: `/solutions/${p.slug}` })),
-  Resources: Object.entries(resourceSections).map(([s, r]) => ({ label: r.name, href: `/resources/${s}` })),
 };

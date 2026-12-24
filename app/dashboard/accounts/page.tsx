@@ -2,6 +2,7 @@
 import { statusOf, statusTone } from "@/lib/plans";
 import { addAccount, deleteAccount } from "../actions";
 const field = "rounded-lg border border-slate-600 bg-transparent px-3 py-2 text-sm";
+export const metadata = { title: "Accounts" };
 export default async function Accounts({ searchParams }: { searchParams: Promise<{ q?: string; status?: string; error?: string }> }) {
   const { q = "", status = "", error } = await searchParams;
   const supabase = await createClient();
@@ -21,7 +22,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
         <input name="name" required placeholder="Account name" className={field} />
         <input name="contact_email" type="email" placeholder="Contact email" className={field} />
         <input name="arr" type="number" min="0" step="0.01" placeholder="ARR ($)" className={field} />
-        <input name="health" type="number" min="0" max="100" placeholder="Health 0–100 (default 70)" className={field} />
+        <input name="health" type="number" min="0" max="100" placeholder="Health 0 to 100 (default 70)" className={field} />
         <input name="renewal_date" type="date" className={field} />
         <input name="notes" placeholder="Notes" className={field} />
         <button className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black sm:col-span-2 lg:col-span-3 lg:justify-self-start">Add account</button>
@@ -40,7 +41,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
               <tr key={a.id} className="border-t border-[#1b3a40]">
                 <td className="p-3">{a.name}<div className="text-xs text-slate-500">{a.contact_email}</div></td>
                 <td><span className={`rounded-full px-3 py-1 text-xs ${statusTone[s]}`}>{s} · {a.health}</span></td>
-                <td>${Number(a.arr).toLocaleString()}</td><td className="text-slate-400">{a.renewal_date ?? "—"}</td>
+                <td>${Number(a.arr).toLocaleString()}</td><td className="text-slate-400">{a.renewal_date ?? "Not set"}</td>
                 <td className="pr-3 text-right"><form action={deleteAccount}><input type="hidden" name="id" value={a.id} /><button className="text-xs text-slate-500 hover:text-rose-300">Delete</button></form></td>
               </tr>); })}
           </tbody>

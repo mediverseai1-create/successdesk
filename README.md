@@ -25,9 +25,10 @@ Set these in `.env.local` locally and in the Hostinger dashboard in production. 
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase anon key (safe in browser, protected by RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Server only. Contact form and plan activation |
+| `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Server only. Plan activation and usage counts |
 | `GEMINI_API_KEY` | **secret** | Server only. Powers Sage AI |
 | `STRIPE_WEBHOOK_SECRET` | **secret** | Server only. Verifies Stripe webhook signatures |
+| `NEXT_PUBLIC_SITE_URL` | public | Live address, `https://successdesk.online`. Used in email links and redirects |
 | `GEMINI_MODEL` | server | Optional Gemini model id (default `gemini-3-flash-preview`) |
 | `NEXT_PUBLIC_STRIPE_LINK_47` / `_57` / `_97` | public | Stripe payment links per plan |
 
@@ -70,8 +71,10 @@ Limits: if a payment link is one-time rather than a subscription, the plan never
 
 ## Status
 
-Built: marketing site (20+ pages), auth, dashboard, schema with RLS, contact API.
-Sage AI answers questions about a user's own accounts and tasks via Gemini, with per-plan question limits (lifetime counts, no monthly reset yet) tracked in `profiles.ai_used`.
-Stripe webhook activates and cancels plans after verified payment.
-Not built yet: organizations/teams, real integrations.
+Built: AI-native marketing site, auth, dashboard, Sage portfolio analysis with task creation, Ask Sage, Stripe webhook.
+Plans in the app match Stripe: Free, Starter ($47), Plus ($57), Pro ($97), billed monthly. Sage analysis limits are lifetime totals (no monthly reset yet).
+Not built yet: team workspaces, data integrations, CSV import.
 
+## Auth email links
+
+In Supabase set Site URL to `https://successdesk.online` and add `https://successdesk.online/**` to Redirect URLs. Redirect `www` to the apex domain. Configure custom SMTP before launch: the built-in Supabase mailer is rate limited and intended for testing.

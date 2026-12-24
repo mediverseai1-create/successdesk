@@ -70,3 +70,26 @@ export async function updateProfile(f: FormData) {
   revalidatePath("/dashboard", "layout");
   redirect("/dashboard/settings?saved=1");
 }
+
+/** Turns an approved Sage analysis into tasks. Skips accounts not in this workspace and duplicates. */
+export async function createSageTasks(items: { accountId: string; action: string; dueInDays: number }[]) {
+  const { supabase } = await ctx();
+  const list = (Array.isArray(items) ? items : []).slice(0, 8);
+  const [{ data: accounts }, { data: open }] = await Promise.all([
+    supabase.from("accounts").select("id").in("id", list.map((i) => String(i.accountId))),
+    supabase.from("tasks").select("account_id,title").eq("done", false),
+  ]);
+  const owned = new Set((accounts ?? []).map((a) => a.id)), existing = new Set((open ?? []).map((t) => `${t.account_id}|${t.title}`));
+  const rows = list.flatMap((i) => {
+    const title = String(i.action ?? "").trim().slice(0, 200);
+    if (!owned.has(i.accountId) || !title || existing.has(`${i.accountId}|${title}`)) return [];
+    const days = Math.min(60, Math.max(1, Math.round(Number(i.dueInDays)) || 7));
+    return [{ account_id: i.accountId, title, due_date: new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) }];
+  });
+  if (rows.length) {
+    const { error } = await supabase.from("tasks").insert(rows);
+    if (error) throw new Error("insert failed");
+    revalidatePath("/dashboard", "layout");
+  }
+  return { created: rows.length };
+}

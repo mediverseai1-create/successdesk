@@ -1,15 +1,19 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/supabase/config";
+import { safePath, siteOrigin } from "@/lib/site";
+
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
-  const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/dashboard";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  const origin = siteOrigin(request);
+  const params = new URL(request.url).searchParams;
+  const code = params.get("code");
+  const next = safePath(params.get("next"));
   if (code && isConfigured()) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${safeNext}`);
+    if (!error) return NextResponse.redirect(`${origin}${next}`);
   }
-  return NextResponse.redirect(`${origin}/login`);
+  // The link expired, or was opened in a different browser from the one that requested it.
+  const notice = next === "/reset-password" ? "reset-expired" : "confirmed";
+  return NextResponse.redirect(`${origin}/login?notice=${notice}`);
 }

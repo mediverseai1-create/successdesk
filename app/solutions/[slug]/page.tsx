@@ -5,7 +5,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return pages.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const p = pages.find((x) => x.slug === slug);
-  return { title: p ? `SuccessDesk — ${p.name}` : "SuccessDesk" };
+  return { title: p?.name };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const p = pages.find((x) => x.slug === slug); if (!p) notFound();

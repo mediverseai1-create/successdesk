@@ -1,6 +1,7 @@
 ﻿import { createClient } from "@/lib/supabase/server";
 import { addTask, deleteTask, toggleTask } from "../actions";
 const field = "rounded-lg border border-slate-600 bg-transparent px-3 py-2 text-sm";
+export const metadata = { title: "Tasks" };
 export default async function Tasks({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
   const supabase = await createClient();

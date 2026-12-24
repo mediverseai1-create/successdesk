@@ -5,8 +5,9 @@ import { isConfigured } from "@/lib/supabase/config";
 import { planOf } from "@/lib/plans";
 import { signOut } from "./actions";
 export const dynamic = "force-dynamic";
+export const metadata = { title: { default: "Workspace | SuccessDesk", template: "%s | SuccessDesk" } };
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  if (!isConfigured()) return <main className="p-10 text-amber-300">Supabase environment variables are not set, so the dashboard is unavailable.</main>;
+  if (!isConfigured()) return <main className="p-10 text-slate-300">The service is temporarily unavailable. Please try again shortly.</main>;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");

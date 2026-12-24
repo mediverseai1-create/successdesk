@@ -1,26 +1,25 @@
-﻿const rows = [
-  ["Acme Inc.", "Healthy", "$84k", "Renews in 62 days"],
-  ["Globex", "At risk", "$51k", "Renews in 19 days"],
-  ["Initech", "Healthy", "$120k", "Renews in 140 days"],
-  ["Umbrella Co.", "Watch", "$33k", "Renews in 41 days"],
+const rows = [
+  ["Northfield Logistics", "High", "$84,000", "Sponsor left and renewal is 19 days out. Book an executive review."],
+  ["Harbor Analytics", "Medium", "$51,000", "Adoption is flat. Run an enablement session for the operations team."],
+  ["Kepler Systems", "Low", "$120,000", "Expanding to new teams. Prepare the growth proposal."],
 ];
-const tone: Record<string,string> = { Healthy: "bg-emerald-400/20 text-emerald-300", "At risk": "bg-rose-400/20 text-rose-300", Watch: "bg-amber-400/20 text-amber-300" };
+const tone: Record<string, string> = { Low: "bg-emerald-400/20 text-emerald-300", Medium: "bg-amber-400/20 text-amber-300", High: "bg-rose-400/20 text-rose-300" };
 export default function ProductPreview() {
   return (
-    <section className="-mt-24 px-6 pb-24">
-      <div className="mx-auto max-w-5xl rounded-2xl border border-[#1b3a40] bg-[#0a1f24] p-5 shadow-2xl">
-        <div className="mb-4 grid gap-3 sm:grid-cols-3 sm:gap-4">
-          {[["Accounts","1,284"],["Avg. health","78 / 100"],["Renewals this quarter","$2.4M"]].map(([a,b]) => (
-            <div key={a} className="rounded-xl border border-[#1b3a40] bg-[#04141a] p-4"><p className="text-xs text-slate-400">{a}</p><p className="mt-1 text-2xl">{b}</p></div>
+    <section className="-mt-24 px-4 pb-24 sm:px-6">
+      <div className="relative mx-auto max-w-5xl rounded-2xl border border-[#1b3a40] bg-[#0a1f24] p-4 shadow-2xl sm:p-5">
+        <p className="mb-3 text-sm font-semibold">Sage portfolio analysis</p>
+        <ul className="divide-y divide-[#1b3a40] text-sm">
+          {rows.map(([name, risk, arr, action]) => (
+            <li key={name} className="grid gap-2 py-3 md:grid-cols-[1.2fr_auto_auto_2.4fr] md:items-center md:gap-5">
+              <span className="font-medium">{name}</span>
+              <span className={`justify-self-start whitespace-nowrap rounded-full px-3 py-1 text-xs ${tone[risk]}`}>{risk} risk</span>
+              <span className="text-slate-300">{arr}</span>
+              <span className="text-slate-400">{action}</span>
+            </li>
           ))}
-        </div>
-        <div className="overflow-x-auto"><table className="w-full min-w-[480px] text-left text-sm">
-          <thead className="text-slate-400"><tr><th className="p-2">Account</th><th>Health</th><th>ARR</th><th>Renewal</th></tr></thead>
-          <tbody>{rows.map((r) => (
-            <tr key={r[0]} className="border-t border-[#1b3a40]"><td className="p-3">{r[0]}</td><td><span className={`rounded-full px-3 py-1 text-xs ${tone[r[1]]}`}>{r[1]}</span></td><td>{r[2]}</td><td className="text-slate-400">{r[3]}</td></tr>
-          ))}</tbody>
-        </table></div>
-        <p className="mt-3 text-right text-xs text-slate-500">Sample data</p>
+        </ul>
+        <p className="mt-2 text-right text-xs text-slate-500">Illustrative example with fictional companies</p>
       </div>
     </section>
   );

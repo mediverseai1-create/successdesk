@@ -5,7 +5,7 @@ export default function ContentPage({ p }: { p: Page }) {
   return (
     <Shell>
       <section className="hero-glow px-6 pb-32 pt-20 text-center">
-        <p className="text-sm font-extrabold uppercase tracking-widest text-[#35d6c4]">{p.eyebrow} · {p.name}</p>
+        <p className="text-sm font-extrabold uppercase tracking-widest text-[#35d6c4]">{p.eyebrow}: {p.name}</p>
         <h1 className="mx-auto mt-5 max-w-4xl  leading-tight md:">{p.headline}</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300">{p.intro}</p>
         <div className="mt-9 flex justify-center gap-4">
@@ -15,7 +15,7 @@ export default function ContentPage({ p }: { p: Page }) {
       </section>
       <section className="bg-[#0a1f24] px-6 py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-          <div className={`h-80 rounded-lg bg-gradient-to-br ${p.grad} p-10`}><div className="h-full rounded-xl bg-white/90 p-5"><div className="h-12 rounded bg-slate-200" /><div className="mt-4 h-4 w-2/3 rounded bg-slate-300" /><div className="mt-3 h-3 rounded bg-slate-200" /><div className="mt-2 h-3 w-4/5 rounded bg-slate-200" /></div></div>
+          <div className={`rounded-lg bg-gradient-to-br ${p.grad} p-6 sm:p-10`}><ul className="space-y-3 rounded-xl bg-white p-5 text-sm text-slate-800">{p.features.map((x) => <li key={x.title} className="rounded-lg border border-slate-200 px-3 py-3">{x.title}</li>)}</ul></div>
           <div><h2 className="">How it works</h2><ol className="mt-6 space-y-4">{p.steps.map((s, i) => <li key={s} className="flex gap-4 text-lg text-slate-200"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#35d6c4] font-bold text-black">{i + 1}</span>{s}</li>)}</ol></div>
         </div>
       </section>

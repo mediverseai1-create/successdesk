@@ -1,6 +1,7 @@
 ﻿import { createClient } from "@/lib/supabase/server";
 import { updateProfile } from "../actions";
 const field = "w-full rounded-lg border border-slate-600 bg-transparent px-4 py-3";
+export const metadata = { title: "Settings" };
 export default async function Settings({ searchParams }: { searchParams: Promise<{ error?: string; saved?: string }> }) {
   const { error, saved } = await searchParams;
   const supabase = await createClient();
